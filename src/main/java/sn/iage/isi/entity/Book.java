@@ -1,0 +1,35 @@
+package sn.iage.isi.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "books")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
+@Builder
+@NamedQuery(name = "Book.findAll", query = "SELECT b FROM Book b ORDER BY b.title ASC")
+public class Book extends BaseEntity {
+
+    @Column(nullable = false, length = 20, unique = true)
+    private String isbn;
+
+    @Column(nullable = false, length = 100)
+    private String title;
+
+    @Column(nullable = false, length = 150)
+    private String author;
+
+    @Column(name = "publication_year",  nullable = false)
+    private int publicationYear;
+
+    @Column(nullable = false, name = "count_pages")
+    private int countPages;
+
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
+}
